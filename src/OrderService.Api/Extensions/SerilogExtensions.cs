@@ -1,6 +1,7 @@
 using Serilog;
 using Serilog.Events;
 using Serilog.Filters;
+using System.Diagnostics;
 using System.Reflection;
 
 namespace OrderService.Api.Extensions;
@@ -23,7 +24,6 @@ public static class SerilogExtensions
             .Enrich.FromLogContext()
             .Filter.ByExcluding(Matching.FromSource("Microsoft.AspNetCore.StaticFiles"))
             .Filter.ByExcluding(z => z.MessageTemplate.Text.Contains("Business error"))
-            .Enrich.WithCorrelationId()
             .Filter.ByExcluding(z => z.Properties.ContainsKey("RequestPath") && z.Properties["RequestPath"].ToString().Contains("/health"))
             .Enrich.WithProperty("Assembly", $"{assembly.Name}")
             .Enrich.WithProperty("Version", $"{assembly.Version}")

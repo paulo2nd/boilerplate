@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Serilog.Context;
 
 namespace OrderService.Api.Middleware;
 
@@ -16,6 +17,7 @@ public class CorrelationIdMiddleware(RequestDelegate next)
 
     // Adiciona o ID como uma tag no trace do OpenTelemetry
     Activity.Current?.AddTag("correlation.id", correlationId);
+    LogContext.PushProperty("CorrelationId", correlationId);
 
     await _next(context);
   }

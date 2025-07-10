@@ -9,18 +9,13 @@ using OrderService.Infrastructure.Telemetry;
 try
 {
 
-    if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
-    {
-        var listener = new OtelInternalLogger();
-        AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
-    }
+    // if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+    // {
+    //     var listener = new OtelInternalLogger();
+    //     AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
+    // }
 
     var builder = WebApplication.CreateBuilder(args);
-
-    builder.Host.UseSerilog((context, services, loggerConfiguration) =>
-    {
-        SerilogExtensions.LoggerConfiguration(loggerConfiguration, context);
-    });
 
     Log.Information("Iniciando a aplicação OrderService.Api");
 
@@ -48,6 +43,11 @@ try
         .AddMiddlewareServices();
 
     builder.Services.AddEndpointsApiExplorer();
+
+    builder.Host.UseSerilog((context, services, loggerConfiguration) =>
+    {
+        SerilogExtensions.LoggerConfiguration(loggerConfiguration, context);
+    });
 
     var app = builder.Build();
 
