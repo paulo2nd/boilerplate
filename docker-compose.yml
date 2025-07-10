@@ -24,16 +24,24 @@ services:
       - '6379:6379'
 
   # Jaeger
-  jaeger:
-    image: jaegertracing/all-in-one:1.41
-    container_name: jaeger
-    environment:
-      - COLLECTOR_OTLP_ENABLED=true
-    ports:
-      - "6831:6831/udp" # UDP port for Jaeger agent
-      - "16686:16686" # Web UI
-      - "14268:14268" # HTTP port for spans
-      - "4317"
+  # jaeger:
+  #   image: jaegertracing/all-in-one:1.41
+  #   container_name: jaeger
+  #   environment:
+  #     - COLLECTOR_OTLP_ENABLED=true
+  #   ports:
+  #     - "6831:6831/udp" # UDP port for Jaeger agent
+  #     - "16686:16686" # Web UI
+  #     - "14268:14268" # HTTP port for spans
+  #     - "4317"
+
+  # # Prometheus
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   volumes:
+  #     - ./prometheus.yml:/etc/prometheus/prometheus.yml
+  #   ports:
+  #     - "9090:9090"
 
   # OpenTelemetry Collector
   otel-collector:
@@ -45,16 +53,9 @@ services:
     ports:
       - '4317:4317' # Porta para o receiver OTLP/gRPC
       - '4318:4318' # Porta para o receiver OTLP/HTTP
-    depends_on:
-      - jaeger
-      - prometheus
-
-  prometheus:
-    image: prom/prometheus:latest
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-    ports:
-      - "9090:9090"
+    # depends_on:
+    #   - jaeger
+    #   - prometheus
 
   # Serviço da nossa API .NET
   orderservice.api:
