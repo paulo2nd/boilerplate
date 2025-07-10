@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET Core Launch (Docker)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "docker-run: debug",
+      "program": "/usr/share/dotnet/dotnet",
+      "args": [
+        "exec",
+        "/src/src/OrderService.Api/bin/Debug/net8.0/OrderService.Api.dll"
+      ],
+      "cwd": "/src/src/OrderService.Api",
+
+      "pipeTransport": {
+        "pipeCwd": "${workspaceFolder}",
+        "pipeProgram": "docker",
+        "pipeArgs": ["exec", "-i", "orderservice-api"],
+        "debuggerPath": "/remote_debugger/vsdbg",
+        "quoteArgs": false
+      },
+      "sourceFileMap": {
+        "/src": "${workspaceFolder}"
+      }
+    }
+  ]
+}

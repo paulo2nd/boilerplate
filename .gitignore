@@ -21,8 +21,6 @@
 .idea/
 *.sln.iml
 
-# Visual Studio Code
-.vscode/
 
 # -------------------------------------------------------------------
 # Arquivos de configuração e segredos locais (NUNCA DEVEM SER COMMITADOS)
