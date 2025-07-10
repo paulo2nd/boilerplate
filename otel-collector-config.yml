@@ -5,14 +5,18 @@ receivers:
       http:
 
 exporters:
-  jaeger:
-    endpoint: http://jaeger:14250
-    insecure: true
+  otlp:
+    endpoint: http://jaeger:4317
     tls:
       insecure: true
+  prometheus:
+    endpoint: "0.0.0.0:9090"
 
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      exporters: [jaeger]
+      exporters: [otlp]
+    metrics:
+      receivers: [otlp]
+      exporters: [prometheus]
