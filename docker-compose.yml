@@ -1,0 +1,75 @@
+services:
+  # Serviço do banco de dados MySQL
+  mysql_db:
+    image: mysql:8.0
+    container_name: orderservice-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 'S3nh4F0rt3D3v'
+      MYSQL_DATABASE: 'orderservicedb'
+    ports:
+      - '3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost']
+      timeout: 20s
+      retries: 10
+      interval: 5s
+
+  # Serviço do Redis para cache
+  redis_cache:
+    image: redis:7-alpine
+    container_name: orderservice-redis
+    ports:
+      - '6379:6379'
+
+  # Jaeger
+  jaeger:
+    image: jaegertracing/all-in-one:1.41
+    container_name: jaeger
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - '16686:16686' # UI do Jaeger
+      - '14250:14250'
+
+  # OpenTelemetry Collector
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.129.1
+    container_name: otel-collector
+    command: ['--config=/etc/otel-collector-config.yml']
+    volumes:
+      - ./otel-collector-config.yml:/etc/otel-collector-config.yml
+    ports:
+      - '4317:4317' # Porta para o receiver OTLP/gRPC
+      - '4318:4318' # Porta para o receiver OTLP/HTTP
+    depends_on:
+      - jaeger
+
+  # Serviço da nossa API .NET
+  orderservice.api:
+    container_name: orderservice-api
+    build:
+      context: .
+      dockerfile: src/OrderService.Api/Dockerfile
+    ports:
+      - '8080:8080' # Mapeia a porta 8080 do host para a 8080 do container
+      - '8081:8081' # Mapeia a porta 8081 do host para a 8081 do container (para HTTPS)
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:8081;http://+:8080
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=S3nh4F0rt3D3v # A senha que você usou no passo 1
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+      - OTEL_EXPORTER_OTLP_INSECURE=true
+    depends_on:
+      mysql_db:
+        condition: service_healthy # Garante que o MySQL esteja saudável antes de iniciar a API
+      redis_cache: # <-- Garante que a API só inicie após o Redis
+        condition: service_started
+      otel-collector: # Garante que o OpenTelemetry Collector esteja iniciado
+        condition: service_started
+    volumes:
+      - ~/.aspnet/https:/https/ # Mapeia o certificado de dev do host para o container
+
+volumes:
+  mysql_data:

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <!-- Configurações para o Test Run -->
+  <RunConfiguration>
+    <!-- Especifica o Target Framework a ser usado para os testes -->
+    <TargetFrameworkVersion>net8.0</TargetFrameworkVersion>
+    <!-- Define um diretório para os resultados dos testes -->
+    <ResultsDirectory>.\TestResults</ResultsDirectory>
+  </RunConfiguration>
+
+  <!-- Configurações para o Adaptador de Teste do MSTest (pode ser útil ter) -->
+  <MSTest>
+    <ForcedLegacyMode>true</ForcedLegacyMode>
+    <SettingsFile>test.testsettings</SettingsFile>
+  </MSTest>
+
+  <!-- Configurações para o Coletor de Dados (ex: cobertura de código) -->
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0" assemblyQualifiedName="Microsoft.VisualStudio.Coverage.DynamicCoverageDataCollector, Microsoft.VisualStudio.TraceCollector, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+        <Configuration>
+          <CodeCoverage>
+            <!-- Podemos adicionar configurações de cobertura de código aqui no futuro -->
+          </CodeCoverage>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+
+</RunSettings>

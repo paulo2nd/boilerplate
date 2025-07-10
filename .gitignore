@@ -1,0 +1,117 @@
+# .gitignore gerado para um ambiente de desenvolvimento .NET moderno e multiplataforma.
+# Atualizado para as práticas de 2025.
+
+# -------------------------------------------------------------------
+# Arquivos e pastas de build e dependências do .NET
+# -------------------------------------------------------------------
+**/[Bb]in/
+**/[Oo]bj/
+**/[Pp]ublish/
+
+# -------------------------------------------------------------------
+# Arquivos de usuário e configurações específicas da IDE
+# -------------------------------------------------------------------
+# Visual Studio
+*.user
+*.suo
+*.sln.docstates
+.vs/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Visual Studio Code
+.vscode/
+
+# -------------------------------------------------------------------
+# Arquivos de configuração e segredos locais (NUNCA DEVEM SER COMMITADOS)
+# -------------------------------------------------------------------
+# User Secrets
+secrets.json
+**/secrets.json
+**/appsettings.Development.json
+**/appsettings.*.json
+!**/appsettings.Production.json # Exceção para permitir o appsettings de produção se necessário
+
+# Arquivos de ambiente
+.env
+*.env
+.env.*
+!.env.example # Permite commitar um arquivo de exemplo
+
+# -------------------------------------------------------------------
+# Resultados de Testes e Cobertura de Código
+# -------------------------------------------------------------------
+**/[Tt]est[Rr]esult*/
+*.trx
+*.testlog
+*.coverage
+*.cobertura.xml
+coverage.json
+coverlet.result.json
+
+# -------------------------------------------------------------------
+# Pacotes NuGet
+# -------------------------------------------------------------------
+# Ignora a pasta de pacotes se não estiver usando o gerenciamento centralizado
+**/packages/
+# Não ignora o arquivo de configuração de pacotes
+!**/packages.config
+
+# -------------------------------------------------------------------
+# Arquivos de Sistema Operacional e temporários
+# -------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+
+# Arquivos de log gerados localmente
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# -------------------------------------------------------------------
+# Outras ferramentas e arquivos diversos
+# -------------------------------------------------------------------
+# Ferramentas de banco de dados
+*.dbmdl
+*.bak
+
+# Cache do Resharper (JetBrains)
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Arquivos do NCrunch
+_NCrunch_*
+*.ncrunch*
+*.[Dd]ot[Cc]over
+
+# Arquivos de design e runtime do Entity Framework
+# Geralmente são gerados e não precisam estar no controle de versão.
+*.Designer.cs
+
+# Arquivos de publicação do Web Deploy
+*.pubxml
+*.publishproj
+
+# Arquivos de profiling
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Cache do NDepend
+NDependResults/
+
+# Certificados
+*.pfx
+*.cer

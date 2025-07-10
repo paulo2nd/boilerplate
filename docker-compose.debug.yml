@@ -1,0 +1,14 @@
+services:
+  orderservice.api:
+    image: orderserviceapi:dev
+    build:
+      context: .
+      dockerfile: src/OrderService.Api/Dockerfile
+      target: build
+
+    volumes:
+      - .:/src
+      - ~/.vsdbg:/remote_debugger:rw
+    working_dir: /src/src/OrderService.Api/
+
+    entrypoint: /bin/sh -c "dotnet watch run --no-launch-profile --urls http://+:8080;https://+:8081 && sleep infinity"
