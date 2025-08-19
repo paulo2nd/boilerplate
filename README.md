@@ -18,7 +18,7 @@ O objetivo é fornecer uma base sólida e pronta para produção, acelerando o d
 * **CQRS com MediatR:** Segregação de comandos (escrita) e consultas (leitura) para melhor escalabilidade e clareza de intenção.
 * **Minimal APIs:** Endpoints leves, rápidos e com baixo acoplamento, sem a verbosidade do MVC tradicional.
 * **Observabilidade de Ponta a Ponta:**
-    * **Logging Estruturado com NLog:** Logs em formato JSON para o console, prontos para serem coletados em ambientes como Kubernetes.
+    * **Logging Estruturado com Serilog:** Logs em formato JSON para o console, prontos para serem coletados em ambientes como Kubernetes.
     * **Tracing e Métricas com OpenTelemetry:** Monitoria completa e distribuída, seguindo os padrões da CNCF.
     * **Correlation ID & Trace ID:** Todos os logs são enriquecidos automaticamente com IDs de correlação e de trace, permitindo rastreabilidade completa de cada requisição.
 * **Eventos de Domínio Desacoplados:** Utiliza o `DbContext` como despachante para garantir que a camada de Domínio permaneça pura e que os eventos só sejam disparados após o sucesso da transação principal.
@@ -58,7 +58,7 @@ O projeto segue os princípios da **Clean Architecture**, garantindo que as depe
 * **Cache:** Redis
 * **Padrões:** CQRS (MediatR), Clean Architecture, DDD, Result Pattern
 * **Validação:** FluentValidation
-* **Logging:** NLog
+* **Logging:** Serilog
 * **Observabilidade:** OpenTelemetry
 * **API:** Minimal APIs, Swagger (OpenAPI), Versionamento de API
 * **Ambiente Dev:** Docker, Docker Compose

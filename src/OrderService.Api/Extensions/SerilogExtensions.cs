@@ -45,7 +45,7 @@ public static class SerilogExtensions
             .WriteTo.OpenTelemetry(options =>
             {
                 options.Endpoint = otlpEndpoint;
-                options.Protocol = Serilog.Sinks.OpenTelemetry.OtlpProtocol.HttpProtobuf;
+                options.Protocol = Serilog.Sinks.OpenTelemetry.OtlpProtocol.Grpc;
                 options.ResourceAttributes = new Dictionary<string, object>
                 {
                     ["service.name"] = serviceName
