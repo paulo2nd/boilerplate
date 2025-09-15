@@ -5,6 +5,7 @@ using OrderService.Application.Abstractions;
 using OrderService.Domain.Repositories;
 using OrderService.Infrastructure.Extensions;
 using OrderService.Infrastructure.Persistence;
+using OrderService.Infrastructure.Queries;
 using OrderService.Infrastructure.Persistence.Repositories;
 
 namespace OrderService.Infrastructure;
@@ -27,6 +28,8 @@ public static class InfrastructureServiceRegistration
 
     services.AddScoped<IOrderRepository, OrderRepository>();
     services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+    services.AddScoped<IOrderReportQueries, OrderReportQueries>();
 
     services.AddHttpClients(configuration);
 
